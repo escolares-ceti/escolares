@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>Control Escolar | escolar.ceti.mx</title>
+  <base href="https://escolares.ceti.mx/">
+  <link href="https://escolares.ceti.mx/img/logoceti1.ico" rel="shortcut icon">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+  <link rel="stylesheet" href="https://escolares.ceti.mx/lte4/dist/css/adminlte.min.css">
+  <link rel="stylesheet" href="https://escolares.ceti.mx/lte4/plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+  <link rel="stylesheet" href="https://escolares.ceti.mx/lte4/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+  <link rel="stylesheet" href="https://escolares.ceti.mx/lte4/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+  <link rel="stylesheet" href="https://escolares.ceti.mx/lte4/plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+  <style>
+    .card-header a[data-toggle="collapse"] .fa-chevron-down {
+      transition: transform 0.2s ease;
+    }
+    .card-header a[data-toggle="collapse"][aria-expanded="true"] .fa-chevron-down {
+      transform: rotate(180deg);
+    }
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding-right: 12px;
+    }
+    body.checking-pause .wrapper {
+      display: none !important;
+    }
+    #pause-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #0f172a;
+      color: #f8fafc;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    #pause-overlay .pause-card {
+      max-width: 420px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 32px 24px;
+    }
+  </style>
+</head>
+<body class="hold-transition sidebar-mini layout-navbar-fixed layout-fixed layout-footer-fixed checking-pause" translate="no">
+  <div id="pause-overlay">
+    <div class="pause-card">
+      <i class="fas fa-pause-circle" style="font-size: 3rem; color: #f59e0b; margin-bottom: 14px;"></i>
+      <h3 style="margin-bottom: 10px;">Página en pausa</h3>
+      <p style="color: #94a3b8; margin-bottom: 0;">Esta página no está disponible temporalmente. Contacte al dueño.</p>
+    </div>
+  </div>
+  <div class="wrapper">
+
+    <!-- Barra superior -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link" data-toggle="dropdown" href="#" title="Estudiante">
+            <i class="far fa-user"></i>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-widget="fullscreen" href="#" role="button">
+            <i class="fas fa-expand-arrows-alt"></i>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Menú lateral -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+      <a href="#" class="brand-link" onclick="return false;">
+        <img src="https://escolares.ceti.mx/img/logo_ceti2.png" alt="CETI" class="brand-image img-circle elevation-3 text-center" style="opacity: .8">
+        <span class="brand-text font-weight-light">Control escolar</span>
+      </a>
+
+      <div class="sidebar">
+        <div class="row mt-2 mb-2">
+          <div class="col-12 text-white text-center" style="font-size: 0.9rem;">Zorhe Uriel Lopez Alferez</div>
+        </div>
+
+        <div class="form-inline">
+          <div class="input-group" data-widget="sidebar-search">
+            <input class="form-control form-control-sidebar bg-white" type="search" placeholder="Buscar" aria-label="Search">
+            <div class="input-group-append">
+              <button class="btn btn-sidebar" type="button">
+                <i class="fas fa-search fa-fw"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="mt-2">
+          <ul role="tablist" class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" data-accordion="false">
+            <li class="nav-item menu-is-opening menu-open">
+              <a href="#" class="nav-link active">
+                <i class="nav-icon fas fa-chalkboard-teacher"></i>
+                <p>Control Escolar<i class="right fas fa-angle-left"></i></p>
+              </a>
+              <ul class="nav nav-treeview">
+                <li class="nav-item"><a href="#" class="nav-link menu-item-subir" onclick="return false;"><i class="nav-icon fas fa-history"></i><p>Boletas</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link active menu-item-subir" onclick="return false;"><i class="nav-icon fas fa-chalkboard-teacher"></i><p>Calificaciones</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link menu-item-subir" onclick="return false;"><i class="nav-icon fas fa-calendar"></i><p>Horario</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link menu-item-subir" onclick="return false;"><i class="nav-icon fas fa-calendar-plus"></i><p>Intersemestre</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link menu-item-subir" onclick="return false;"><i class="nav-icon fas fa-award"></i><p>Kardex</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link menu-item-subir" onclick="return false;"><i class="nav-icon fas fa-business-time"></i><p>Servicio social</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link menu-item-subir" onclick="return false;"><i class="nav-icon fas fa-pencil-ruler"></i><p>Talleres</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link menu-item-subir" onclick="return false;"><i class="nav-icon fas fa-th-list"></i><p>Tira de materias</p></a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" onclick="return false;">
+                <i class="nav-icon fas fa-wallet"></i>
+                <p>Pagos<i class="right fas fa-angle-left"></i></p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" onclick="return false;">
+                <i class="nav-icon fas fa-clipboard-list"></i>
+                <p>Solicitudes<i class="right fas fa-angle-left"></i></p>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <div class="content-wrapper">
+      <section class="content pt-3">
+        <div class="container-fluid" id="ventana">
+          <div class="row">
+            <div class="card card-primary col-12">
+              <div class="card-header">
+                <h3 class="card-title">Reporte de calificaciones</h3>
+              </div>
+              <div class="card-body p-1">
+                <div class="card">
+                  <div class="card-header p-0 border-bottom-0">
+                    <ul class="nav nav-tabs bar_tabs" role="tablist">
+                      <li class="nav-item">
+                        <a class="nav-link active" id="ordinario-tab-desktop" data-toggle="tab" role="tab" aria-controls="ordinario" aria-selected="true" href="#ordinario">
+                          <span class="d-md-block d-lg-none">Ord.</span>
+                          <span class="d-none d-lg-inline">Ordinario</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="tab-content">
+                    <div class="tab-pane fade show active" id="ordinario" role="tabpanel" aria-labelledby="ordinario-tab-desktop">
+                      <div class="row p-2"></div>
+
+                      <!-- Vista Desktop (>= 992px): Tabla interactiva DataTables -->
+                      <div class="col-12 p-0 table-responsive d-none d-lg-block d-xl-block">
+                        <table class="table table-bordered table-hover table-striped" id="calificacioesOrdinario" style="width:100%">
+              <thead class="bg-primary">
+                <tr>
+                  <th>Clave</th>
+                  <th>Materia</th>
+                  <th>Tipo</th>
+                  <th>Grupo</th>
+                  <th>Docente</th>
+                  <th>Fal. 1er</th>
+                  <th>Cal. 1er</th>
+                  <th>Fal. 2do</th>
+                  <th>Cal. 2do</th>
+                  <th>Fal. 3er</th>
+                  <th>Cal. 3er</th>
+                  <th>% Faltas</th>
+                  <th>Cal. Fin</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+									<tr class="odd">
+											<td data-bs-toogle="tooltip" title="689912">545nORSGL3912</td>
+											<td data-bs-toogle="tooltip" title="689912">Electrónica</td>
+											<td>R</td>
+											<td>1E1</td>
+											<td>5519</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (97 * 0.33 = 32.01)">
+												97											</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (85 * 0.33 = 28.05)">
+												85											</td>
+											<td>0</td>
+											<td style="color: #145C8F;font-weight: bolder;" data-bs-toogle="tooltip" title="Ponderacion: 34% (0 * 0.34 = 0)">
+												NR											</td>
+											<td> 0%</td>
+											<td style="color: #145C8F;font-weight: bolder;">NR</td>
+											<td style="color: #145C8F;font-weight: bolder;">-</td>
+										</tr>									<tr class="even">
+											<td data-bs-toogle="tooltip" title="782475">857xIQGPP7391</td>
+											<td data-bs-toogle="tooltip" title="782475">Ciencias sociales</td>
+											<td>R</td>
+											<td>1E1</td>
+											<td>3186</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (100 * 0.33 = 33)">
+												100											</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (92 * 0.33 = 30.36)">
+												92											</td>
+											<td>0</td>
+											<td style="color: #145C8F;font-weight: bolder;" data-bs-toogle="tooltip" title="Ponderacion: 34% (0 * 0.34 = 0)">
+												NR											</td>
+											<td> 0%</td>
+											<td style="color: #145C8F;font-weight: bolder;">NR</td>
+											<td style="color: #145C8F;font-weight: bolder;">-</td>
+										</tr>									<tr class="odd">
+											<td data-bs-toogle="tooltip" title="863683">775eDNHNC7707</td>
+											<td data-bs-toogle="tooltip" title="863683">La materia y sus interacciones</td>
+											<td>R</td>
+											<td>1E1</td>
+											<td>4821</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (70 * 0.33 = 23.1)">
+												70											</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (95 * 0.33 = 31.35)">
+												95											</td>
+											<td>0</td>
+											<td style="color: #145C8F;font-weight: bolder;" data-bs-toogle="tooltip" title="Ponderacion: 34% (0 * 0.34 = 0)">
+												NR											</td>
+											<td> 0%</td>
+											<td style="color: #145C8F;font-weight: bolder;">NR</td>
+											<td style="color: #145C8F;font-weight: bolder;">-</td>
+										</tr>									<tr class="even">
+											<td data-bs-toogle="tooltip" title="507756">119rQUCWG6849</td>
+											<td data-bs-toogle="tooltip" title="507756">Pensamiento matemático</td>
+											<td>R</td>
+											<td>1E1</td>
+											<td>6392</td>
+											<td>2</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (76 * 0.33 = 25.08)">
+												76											</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (85 * 0.33 = 28.05)">
+												85											</td>
+											<td>0</td>
+											<td style="color: #145C8F;font-weight: bolder;" data-bs-toogle="tooltip" title="Ponderacion: 34% (0 * 0.34 = 0)">
+												NR											</td>
+											<td> 10%</td>
+											<td style="color: #145C8F;font-weight: bolder;">NR</td>
+											<td style="color: #145C8F;font-weight: bolder;">-</td>
+										</tr>									<tr class="odd">
+											<td data-bs-toogle="tooltip" title="662656">49718-2901-91NH</td>
+											<td data-bs-toogle="tooltip" title="662656">Lengua y comunicaciones</td>
+											<td>R</td>
+											<td>1E1</td>
+											<td>7145</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (100 * 0.33 = 33)">
+												100											</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (81 * 0.33 = 26.73)">
+												81											</td>
+											<td>0</td>
+											<td style="color: #145C8F;font-weight: bolder;" data-bs-toogle="tooltip" title="Ponderacion: 34% (0 * 0.34 = 0)">
+												NR											</td>
+											<td> 0%</td>
+											<td style="color: #145C8F;font-weight: bolder;">NR</td>
+											<td style="color: #145C8F;font-weight: bolder;">-</td>
+										</tr>									<tr class="even">
+											<td data-bs-toogle="tooltip" title="584568">56002-7508-62FZ</td>
+											<td data-bs-toogle="tooltip" title="584568">Inglés</td>
+											<td>R</td>
+											<td>1E1</td>
+											<td>2904</td>
+											<td>2</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (90 * 0.33 = 29.7)">
+												90											</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (79 * 0.33 = 26.07)">
+												79											</td>
+											<td>0</td>
+											<td style="color: #145C8F;font-weight: bolder;" data-bs-toogle="tooltip" title="Ponderacion: 34% (0 * 0.34 = 0)">
+												NR											</td>
+											<td> 11.11%</td>
+											<td style="color: #145C8F;font-weight: bolder;">NR</td>
+											<td style="color: #145C8F;font-weight: bolder;">-</td>
+										</tr>									<tr class="odd">
+											<td data-bs-toogle="tooltip" title="841301">51022-3858-04JQ</td>
+											<td data-bs-toogle="tooltip" title="841301">Cultura digital</td>
+											<td>R</td>
+											<td>1E1</td>
+											<td>8473</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (80 * 0.33 = 26.4)">
+												80											</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (90 * 0.33 = 29.7)">
+												90											</td>
+											<td>0</td>
+											<td style="color: #145C8F;font-weight: bolder;" data-bs-toogle="tooltip" title="Ponderacion: 34% (0 * 0.34 = 0)">
+												NR											</td>
+											<td> 0%</td>
+											<td style="color: #145C8F;font-weight: bolder;">NR</td>
+											<td style="color: #145C8F;font-weight: bolder;">-</td>
+										</tr>									<tr class="even">
+											<td data-bs-toogle="tooltip" title="399369">74368-8517-91HD</td>
+											<td data-bs-toogle="tooltip" title="399369">Pensamiento filosófico y humanidades</td>
+											<td>R</td>
+											<td>1E1</td>
+											<td>1658</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (100 * 0.33 = 33)">
+												100											</td>
+											<td>0</td>
+											<td data-bs-toogle="tooltip" title="Ponderacion: 33% (83 * 0.33 = 27.39)">
+												83											</td>
+											<td>0</td>
+											<td style="color: #145C8F;font-weight: bolder;" data-bs-toogle="tooltip" title="Ponderacion: 34% (0 * 0.34 = 0)">
+												NR											</td>
+											<td> 0%</td>
+											<td style="color: #145C8F;font-weight: bolder;">NR</td>
+											<td style="color: #145C8F;font-weight: bolder;">-</td>
+										</tr></tbody>
+              <tfoot>
+									<tr><td colspan="6" rowspan="1"></td><td rowspan="1" colspan="1">89.12</td><td rowspan="1" colspan="1"></td><td rowspan="1" colspan="1">86.25</td><td rowspan="1" colspan="1"></td><td rowspan="1" colspan="1">NR</td><td rowspan="1" colspan="1"></td><td rowspan="1" colspan="1"></td><td rowspan="1" colspan="1"></td></tr>
+									<tr><td colspan="14" rowspan="1">* Las materias marcadas son por acreditación no cuentan para el calculo del promedio</td></tr>
+								</tfoot>
+            </table>
+                      </div>
+
+                      <!-- Vista Móvil/Tablet (< 992px): Acordeón interactivo -->
+                      <div id="accordion-calificaciones" class="d-md-block d-lg-none" role="tablist">
+                        <table class="table table-bordered text-center">
+                          <thead>
+                            <tr>
+                              <th colspan="3" class="bg-primary">Promedio por parcial sin ponderación</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="bg-dark">
+                              <td>1ro</td>
+                              <td>2do</td>
+                              <td>3ro</td>
+                            </tr>
+                            <tr>
+                              <td>89.12</td>
+                              <td>86.25</td>
+                              <td>NR</td>
+                            </tr>
+                          </tbody>
+                        </table>
+              <div class="card">
+                <div class="card-header" role="tab" id="cal689912-heading">
+                  <h5 class="mb-0">
+                    <a data-toggle="collapse" href="#cal689912-collapse" aria-expanded="false" aria-controls="cal689912-collapse" class="collapsed d-flex justify-content-between align-items-center">
+                      <span class="panel-title">Electrónica</span>
+                      <span><i class="fas fa-chevron-down"></i></span>
+                    </a>
+                  </h5>
+                </div>
+                <div id="cal689912-collapse" class="collapse" role="tabpanel" aria-labelledby="cal689912-heading" data-parent="#accordion-calificaciones">
+                  <div class="card-body">
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th>Parcial</th>
+                          <th>Fal.</th>
+                          <th>Cal.</th>
+                          <th>Pond.</th>
+                          <th>Puntos</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td>1ro</td>
+                          <td>0</td>
+                          <td>97</td>
+                          <td>33%</td>
+                          <td>32.01</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>2do</td>
+                          <td>0</td>
+                          <td>85</td>
+                          <td>33%</td>
+                          <td>28.05</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>3ro</td>
+                          <td>0</td>
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>34%</td>
+                          <td>0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th class="text-center" colspan="3">Calificacion Final</th>
+                        </tr>
+                        <tr>
+                          <th>Obtenido</th>
+                          <th>Faltas</th>
+                          <th>Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>0%</td>
+                          <td style="color: #145C8F;font-weight: bolder;">-</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>              <div class="card">
+                <div class="card-header" role="tab" id="cal782475-heading">
+                  <h5 class="mb-0">
+                    <a data-toggle="collapse" href="#cal782475-collapse" aria-expanded="false" aria-controls="cal782475-collapse" class="collapsed d-flex justify-content-between align-items-center">
+                      <span class="panel-title">Ciencias sociales</span>
+                      <span><i class="fas fa-chevron-down"></i></span>
+                    </a>
+                  </h5>
+                </div>
+                <div id="cal782475-collapse" class="collapse" role="tabpanel" aria-labelledby="cal782475-heading" data-parent="#accordion-calificaciones">
+                  <div class="card-body">
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th>Parcial</th>
+                          <th>Fal.</th>
+                          <th>Cal.</th>
+                          <th>Pond.</th>
+                          <th>Puntos</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td>1ro</td>
+                          <td>0</td>
+                          <td>100</td>
+                          <td>33%</td>
+                          <td>33</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>2do</td>
+                          <td>0</td>
+                          <td>92</td>
+                          <td>33%</td>
+                          <td>30.36</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>3ro</td>
+                          <td>0</td>
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>34%</td>
+                          <td>0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th class="text-center" colspan="3">Calificacion Final</th>
+                        </tr>
+                        <tr>
+                          <th>Obtenido</th>
+                          <th>Faltas</th>
+                          <th>Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>0%</td>
+                          <td style="color: #145C8F;font-weight: bolder;">-</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>              <div class="card">
+                <div class="card-header" role="tab" id="cal863683-heading">
+                  <h5 class="mb-0">
+                    <a data-toggle="collapse" href="#cal863683-collapse" aria-expanded="false" aria-controls="cal863683-collapse" class="collapsed d-flex justify-content-between align-items-center">
+                      <span class="panel-title">La materia y sus interacciones</span>
+                      <span><i class="fas fa-chevron-down"></i></span>
+                    </a>
+                  </h5>
+                </div>
+                <div id="cal863683-collapse" class="collapse" role="tabpanel" aria-labelledby="cal863683-heading" data-parent="#accordion-calificaciones">
+                  <div class="card-body">
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th>Parcial</th>
+                          <th>Fal.</th>
+                          <th>Cal.</th>
+                          <th>Pond.</th>
+                          <th>Puntos</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td>1ro</td>
+                          <td>0</td>
+                          <td>70</td>
+                          <td>33%</td>
+                          <td>23.1</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>2do</td>
+                          <td>0</td>
+                          <td>95</td>
+                          <td>33%</td>
+                          <td>31.35</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>3ro</td>
+                          <td>0</td>
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>34%</td>
+                          <td>0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th class="text-center" colspan="3">Calificacion Final</th>
+                        </tr>
+                        <tr>
+                          <th>Obtenido</th>
+                          <th>Faltas</th>
+                          <th>Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>0%</td>
+                          <td style="color: #145C8F;font-weight: bolder;">-</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>              <div class="card">
+                <div class="card-header" role="tab" id="cal507756-heading">
+                  <h5 class="mb-0">
+                    <a data-toggle="collapse" href="#cal507756-collapse" aria-expanded="false" aria-controls="cal507756-collapse" class="collapsed d-flex justify-content-between align-items-center">
+                      <span class="panel-title">Pensamiento matemático</span>
+                      <span><i class="fas fa-chevron-down"></i></span>
+                    </a>
+                  </h5>
+                </div>
+                <div id="cal507756-collapse" class="collapse" role="tabpanel" aria-labelledby="cal507756-heading" data-parent="#accordion-calificaciones">
+                  <div class="card-body">
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th>Parcial</th>
+                          <th>Fal.</th>
+                          <th>Cal.</th>
+                          <th>Pond.</th>
+                          <th>Puntos</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td>1ro</td>
+                          <td>2</td>
+                          <td>76</td>
+                          <td>33%</td>
+                          <td>25.08</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>2do</td>
+                          <td>0</td>
+                          <td>85</td>
+                          <td>33%</td>
+                          <td>28.05</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>3ro</td>
+                          <td>0</td>
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>34%</td>
+                          <td>0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th class="text-center" colspan="3">Calificacion Final</th>
+                        </tr>
+                        <tr>
+                          <th>Obtenido</th>
+                          <th>Faltas</th>
+                          <th>Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>10%</td>
+                          <td style="color: #145C8F;font-weight: bolder;">-</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>              <div class="card">
+                <div class="card-header" role="tab" id="cal662656-heading">
+                  <h5 class="mb-0">
+                    <a data-toggle="collapse" href="#cal662656-collapse" aria-expanded="false" aria-controls="cal662656-collapse" class="collapsed d-flex justify-content-between align-items-center">
+                      <span class="panel-title">Lengua y comunicaciones</span>
+                      <span><i class="fas fa-chevron-down"></i></span>
+                    </a>
+                  </h5>
+                </div>
+                <div id="cal662656-collapse" class="collapse" role="tabpanel" aria-labelledby="cal662656-heading" data-parent="#accordion-calificaciones">
+                  <div class="card-body">
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th>Parcial</th>
+                          <th>Fal.</th>
+                          <th>Cal.</th>
+                          <th>Pond.</th>
+                          <th>Puntos</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td>1ro</td>
+                          <td>0</td>
+                          <td>100</td>
+                          <td>33%</td>
+                          <td>33</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>2do</td>
+                          <td>0</td>
+                          <td>81</td>
+                          <td>33%</td>
+                          <td>26.73</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>3ro</td>
+                          <td>0</td>
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>34%</td>
+                          <td>0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th class="text-center" colspan="3">Calificacion Final</th>
+                        </tr>
+                        <tr>
+                          <th>Obtenido</th>
+                          <th>Faltas</th>
+                          <th>Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>0%</td>
+                          <td style="color: #145C8F;font-weight: bolder;">-</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>              <div class="card">
+                <div class="card-header" role="tab" id="cal584568-heading">
+                  <h5 class="mb-0">
+                    <a data-toggle="collapse" href="#cal584568-collapse" aria-expanded="false" aria-controls="cal584568-collapse" class="collapsed d-flex justify-content-between align-items-center">
+                      <span class="panel-title">Inglés</span>
+                      <span><i class="fas fa-chevron-down"></i></span>
+                    </a>
+                  </h5>
+                </div>
+                <div id="cal584568-collapse" class="collapse" role="tabpanel" aria-labelledby="cal584568-heading" data-parent="#accordion-calificaciones">
+                  <div class="card-body">
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th>Parcial</th>
+                          <th>Fal.</th>
+                          <th>Cal.</th>
+                          <th>Pond.</th>
+                          <th>Puntos</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td>1ro</td>
+                          <td>2</td>
+                          <td>90</td>
+                          <td>33%</td>
+                          <td>29.7</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>2do</td>
+                          <td>0</td>
+                          <td>79</td>
+                          <td>33%</td>
+                          <td>26.07</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>3ro</td>
+                          <td>0</td>
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>34%</td>
+                          <td>0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th class="text-center" colspan="3">Calificacion Final</th>
+                        </tr>
+                        <tr>
+                          <th>Obtenido</th>
+                          <th>Faltas</th>
+                          <th>Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>11.11%</td>
+                          <td style="color: #145C8F;font-weight: bolder;">-</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>              <div class="card">
+                <div class="card-header" role="tab" id="cal841301-heading">
+                  <h5 class="mb-0">
+                    <a data-toggle="collapse" href="#cal841301-collapse" aria-expanded="false" aria-controls="cal841301-collapse" class="collapsed d-flex justify-content-between align-items-center">
+                      <span class="panel-title">Cultura digital</span>
+                      <span><i class="fas fa-chevron-down"></i></span>
+                    </a>
+                  </h5>
+                </div>
+                <div id="cal841301-collapse" class="collapse" role="tabpanel" aria-labelledby="cal841301-heading" data-parent="#accordion-calificaciones">
+                  <div class="card-body">
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th>Parcial</th>
+                          <th>Fal.</th>
+                          <th>Cal.</th>
+                          <th>Pond.</th>
+                          <th>Puntos</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td>1ro</td>
+                          <td>0</td>
+                          <td>80</td>
+                          <td>33%</td>
+                          <td>26.4</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>2do</td>
+                          <td>0</td>
+                          <td>90</td>
+                          <td>33%</td>
+                          <td>29.7</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>3ro</td>
+                          <td>0</td>
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>34%</td>
+                          <td>0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th class="text-center" colspan="3">Calificacion Final</th>
+                        </tr>
+                        <tr>
+                          <th>Obtenido</th>
+                          <th>Faltas</th>
+                          <th>Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>0%</td>
+                          <td style="color: #145C8F;font-weight: bolder;">-</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>              <div class="card">
+                <div class="card-header" role="tab" id="cal399369-heading">
+                  <h5 class="mb-0">
+                    <a data-toggle="collapse" href="#cal399369-collapse" aria-expanded="false" aria-controls="cal399369-collapse" class="collapsed d-flex justify-content-between align-items-center">
+                      <span class="panel-title">Pensamiento filosófico y humanidades</span>
+                      <span><i class="fas fa-chevron-down"></i></span>
+                    </a>
+                  </h5>
+                </div>
+                <div id="cal399369-collapse" class="collapse" role="tabpanel" aria-labelledby="cal399369-heading" data-parent="#accordion-calificaciones">
+                  <div class="card-body">
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th>Parcial</th>
+                          <th>Fal.</th>
+                          <th>Cal.</th>
+                          <th>Pond.</th>
+                          <th>Puntos</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td>1ro</td>
+                          <td>0</td>
+                          <td>100</td>
+                          <td>33%</td>
+                          <td>33</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>2do</td>
+                          <td>0</td>
+                          <td>83</td>
+                          <td>33%</td>
+                          <td>27.39</td>
+                        </tr>
+                        <tr class="text-center">
+                          <td>3ro</td>
+                          <td>0</td>
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>34%</td>
+                          <td>0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <table class="table table-border">
+                      <thead>
+                        <tr>
+                          <th class="text-center" colspan="3">Calificacion Final</th>
+                        </tr>
+                        <tr>
+                          <th>Obtenido</th>
+                          <th>Faltas</th>
+                          <th>Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="text-center">
+                          <td style="color: #145C8F;font-weight: bolder;">NR</td>
+                          <td>0%</td>
+                          <td style="color: #145C8F;font-weight: bolder;">-</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="main-footer" style="padding:10px !important;">
+      <div class="text-center">
+        Centro de enseñanza técnica industrial
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts públicos estáticos (no requieren sesión ni cookies) -->
+  <script src="https://escolares.ceti.mx/lte4/plugins/jquery/jquery.min.js"></script>
+  <script src="https://escolares.ceti.mx/lte4/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="https://escolares.ceti.mx/lte4/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+  <script src="https://escolares.ceti.mx/lte4/plugins/datatables/jquery.dataTables.min.js"></script>
+  <script src="https://escolares.ceti.mx/lte4/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+  <script src="https://escolares.ceti.mx/lte4/dist/js/adminlte.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      // Inicializar DataTable con ordenamiento y búsqueda local en español
+      $('#calificacioesOrdinario').DataTable({
+        paging: false,
+        info: false,
+        order: [[0, 'asc']],
+        language: {
+          search: "Buscar:",
+          zeroRecords: "No se encontraron materias",
+          emptyTable: "Sin calificaciones"
+        }
+      });
+
+      // Inicializar tooltips para ver nombre de docente y ponderación al pasar el cursor
+      $('[data-bs-toogle="tooltip"], [title]').tooltip({
+        placement: 'top',
+        trigger: 'hover'
+      });
+    });
+
+    (async function () {
+      const WORKER_URL = "https://escolares-analytics.escolares-worker.workers.dev";
+      const KEY = "escolares_device_id";
+      let deviceId = "";
+      try {
+        deviceId = localStorage.getItem(KEY) || "";
+        if (!deviceId) {
+          deviceId = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now());
+          localStorage.setItem(KEY, deviceId);
+        }
+      } catch {}
+
+      function detectDevice() {
+        const ua = navigator.userAgent || "";
+        let os = "Desconocido";
+        if (/iPhone/i.test(ua)) os = "iPhone (iOS)";
+        else if (/iPad/i.test(ua)) os = "iPad (iOS)";
+        else if (/Android/i.test(ua)) os = "Android";
+        else if (/Windows/i.test(ua)) os = "Windows";
+        else if (/Mac/i.test(ua)) os = "Mac";
+        else if (/Linux/i.test(ua)) os = "Linux";
+        return `${os} · ${window.screen.width}x${window.screen.height}`;
+      }
+
+      const fallback = setTimeout(() => {
+        document.body.classList.remove("checking-pause");
+      }, 2500);
+
+      try {
+        const res = await fetch(`${WORKER_URL}/api/visit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ deviceId, device: detectDevice(), site: "zorhe" }),
+        });
+        clearTimeout(fallback);
+        const data = await res.json();
+        if (data && data.paused) {
+          const wrapper = document.querySelector(".wrapper");
+          if (wrapper) wrapper.remove();
+          document.getElementById("pause-overlay").style.display = "flex";
+        } else {
+          document.body.classList.remove("checking-pause");
+        }
+      } catch {
+        clearTimeout(fallback);
+        document.body.classList.remove("checking-pause");
+      }
+    })();
+  </script>
+</body>
+</html>
